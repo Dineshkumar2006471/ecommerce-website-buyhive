@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuyHive</title>
+  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="header">
+  <a href="#"><img src="images/products/logo1.png" class="logo" width="200" alt="logo"/></a>
+  <div>
+    <ul id="navbar">
+      <li>
+            <a href="login.html"><i class="far fa-user"></i> </a>
+          </li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html" class="active">Shop</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li id="lg-bag"><a href="cart.html"><i class="far fa-shopping-bag"></i></a></li>
+      <a href="#" id="close"><i class="far fa-times"></i></a>
+    </ul>
+  </div>
+  <div id="mobile">
+    <a href="cart.html"><i class="far fa-shopping-bag"></i></a>
+    <i id="bar" class="fas fa-outdent"></i>
+  </div>
+</section>
+
+<section id="prodetails" class="section-p1">
+  <div class="single-pro-image">
+    <img src="" width="100%" id="MainImg" alt="Product Image">
+    <div class="small-img-group" id="small-images">
+      <!-- Small images will be added dynamically -->
+    </div>
+  </div>
+
+  <div class="single-pro-details">
+    <h6 id="breadcrumb">Home / Category</h6>
+    <h4 id="product-name">Product Name</h4>
+    <h2 id="product-price">$0.00</h2>
+    <select id="product-size">
+      <option>Select Size</option>
+      <option>XL</option>
+      <option>XXL</option>
+      <option>Small</option>
+      <option>Large</option>
+      <option>Medium</option>
+    </select>
+    <input type="number" value="1" id='product-qty' />
+    <button class="normal" id='add-to-cart-btn' >Add To Cart</button>
+    <h4>Product Details</h4>
+    <span id="product-desc">
+      Product description will appear here.
+    </span>
+  </div>
+</section>
+
+<section id="product1" class="section-p1">
+  <h2>Featured Products</h2>
+  <p>Summer Collection New Modern Design</p>
+  <div class="pro-container">
+    <!-- You can keep featured products here as static or dynamic -->
+  </div>
+</section>
+
+<section id="newsletter" class="section-p1 section-m1">
+  <div class="newstext">
+    <h4>Signup for Newsletters</h4>
+    <p>Get E-mail updates about our latest shop and <span>special offers.</span></p>
+  </div>
+  <div class="form">
+    <input type="text" placeholder="Your email address" />
+    <button class="normal">Sign Up</button>
+  </div>
+</section>
+
+<footer class="section-p1">
+  <div class="col">
+    <img class="logo" src="images/products/logo1.png" width="100" alt="" />
+    <h4>Contact</h4>
+    <p><strong>Address:</strong> 518 sector 67, New Delhi</p>
+    <p><strong>Phone:</strong> +91 6303048390</p>
+    <p><strong>Hours:</strong> 10:00-18:00, Mon - Sat</p>
+    <div class="follow">
+      <h4>Follow us</h4>
+      <div class="icon">
+        <i class="fab fa-facebook"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-pinterest-p"></i>
+        <i class="fab fa-youtube"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h4>About</h4>
+    <a href="#">About us</a>
+    <a href="#">Delivery Information</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms & Conditions</a>
+    <a href="#">Contact us</a>
+  </div>
+
+  <div class="col">
+    <h4>My account</h4>
+    <a href="#">Sign In</a>
+    <a href="#">View Cart</a>
+    <a href="#">My Wishlist</a>
+    <a href="#">Track My Order</a>
+    <a href="#">Help</a>
+  </div>
+
+  <div class="col install">
+    <h4>Install App</h4>
+    <p>From App Store or Google Play</p>
+    <div class="row">
+      <img src="images/pay/app.jpg" alt="" />
+      <img src="images/pay/play.jpg" alt="" />
+    </div>
+    <p>Secured Payment Gateways</p>
+    <img src="images/pay/pay.png" alt="" />
+  </div>
+
+  <div class="copyright">
+    <p>© 2025, BuyHive</p>
+  </div>
+</footer>
+
+<script>
+  // Get product data from localStorage
+  const product = JSON.parse(localStorage.getItem('selectedProduct'));
+
+  if(product) {
+    // Main product info
+    document.getElementById('MainImg').src = product.img;
+    document.getElementById('product-name').innerText = product.name;
+    document.getElementById('product-price').innerText = '$' + product.price;
+    document.getElementById('breadcrumb').innerText = 'Home / ' + product.brand;
+    document.getElementById('product-desc').innerText = `This is the amazing ${product.name} by ${product.brand}. It costs $${product.price} and is made from high-quality materials. Perfect for your style and comfort.`;
+  }
+
+  const addToCartBtn = document.getElementById('add-to-cart-btn');
+
+  addToCartBtn.addEventListener('click', () => {
+    const qty = parseInt(document.getElementById('product-qty').value);
+    const size = document.getElementById('product-size').value;
+
+    if(size === 'Select Size') {
+      alert('Please select a size!');
+      return;
+    }
+
+    // Get existing cart or create empty array
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    // Check if product already exists in cart with same size
+    const existingProductIndex = cart.findIndex(
+      item => item.id === product.id && item.size === size
+    );
+
+    if(existingProductIndex >= 0) {
+      // Update quantity
+      cart[existingProductIndex].qty += qty;
+    } else {
+      // Add new product to cart
+      cart.push({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        img: product.img,
+        qty: qty,
+        size: size
+      });
+    }
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+
+    // Redirect to cart page
+    window.location.href = 'cart.html';
+  });
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
