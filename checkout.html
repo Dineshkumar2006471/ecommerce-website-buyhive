@@ -217,6 +217,7 @@
     renderSummary();
 
     const form = document.getElementById("checkout-form");
+    let currentUser = null;
 
     // ✅ Check if user is logged in
     onAuthChange((user) => {
@@ -225,29 +226,40 @@
         window.location.href = "login.html";
         return;
       }
+      currentUser = user;
+    });
 
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
 
-        const shipping = {
-          name: form.name.value,
-          email: form.email.value,
-          address: form.address.value,
-          city: form.city.value,
-          zip: form.zip.value,
-          country: form.country.value,
-        };
+      if (!currentUser) {
+        alert("You must be logged in to place an order.");
+        window.location.href = "login.html";
+        return;
+      }
 
-        try {
-          // ✅ FIXED: Only pass shipping + cart
-          const orderId = await createOrder(shipping, cart);
-          localStorage.removeItem("cart");
-          window.location.href = "orderconfirmation.html";
-        } catch (err) {
-          console.error("Order failed:", err);
-          alert("Failed to place order: " + (err.message || err));
-        }
-      });
+      if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+      }
+
+      const shipping = {
+        name: form.name.value,
+        email: form.email.value,
+        address: form.address.value,
+        city: form.city.value,
+        zip: form.zip.value,
+        country: form.country.value,
+      };
+
+      try {
+        const orderId = await createOrder(shipping, cart);
+        localStorage.removeItem("cart");
+        window.location.href = "orderconfirmation.html";
+      } catch (err) {
+        console.error("Order failed:", err);
+        alert("Failed to place order: " + (err.message || err));
+      }
     });
   });
 </script>

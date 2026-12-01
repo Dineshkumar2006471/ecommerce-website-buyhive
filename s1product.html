@@ -147,7 +147,13 @@
   const addToCartBtn = document.getElementById('add-to-cart-btn');
 
   addToCartBtn.addEventListener('click', () => {
-    const qty = parseInt(document.getElementById('product-qty').value);
+    if (!product) {
+      alert('Please select a product from the shop first.');
+      window.location.href = 'shop.html';
+      return;
+    }
+
+    const qty = Math.max(1, parseInt(document.getElementById('product-qty').value, 10) || 1);
     const size = document.getElementById('product-size').value;
 
     if(size === 'Select Size') {

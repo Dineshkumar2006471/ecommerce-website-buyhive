@@ -220,8 +220,8 @@
       alert("Login successful! Redirecting...");
       window.location.href = 'index.html';
     } catch (err) {
-      if (err.code === 'auth/user-not-found') {
-        alert("Please register before logging in.");
+      if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') {
+        alert("Invalid email or password. Please check your credentials or sign up.");
       } else {
         alert('Login failed: ' + err.message);
       }

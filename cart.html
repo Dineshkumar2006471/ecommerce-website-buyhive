@@ -70,8 +70,8 @@
         <td id="cart-total"><strong>$0</strong></td>
       </tr>
     </table>
-    <a href="checkout.html"><button class="normal">Proceed to checkout</button>
-  </div></a>
+    <a href="checkout.html"><button class="normal">Proceed to checkout</button></a>
+  </div>
 </section>
 
 <footer class="section-p1">
@@ -169,7 +169,7 @@
   }
 
   function updateQty(index, newQty) {
-    cart[index].qty = parseInt(newQty);
+    cart[index].qty = Math.max(1, parseInt(newQty, 10) || 1);
     localStorage.setItem('cart', JSON.stringify(cart));
     renderCart();
   }
